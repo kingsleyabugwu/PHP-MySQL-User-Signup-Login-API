@@ -246,18 +246,17 @@ class ReadITAPITester:
     def test_combined_search_and_filter(self):
         """Test GET /api/ebooks with both search and category filter"""
         try:
-            # Search for "Rich" in Finance category
-            response = self.session.get(f"{self.base_url}/ebooks?search=Rich&category=Finance")
+            # Search for "Eric" in Business category
+            response = self.session.get(f"{self.base_url}/ebooks?search=Eric&category=Business")
             if response.status_code == 200:
                 data = response.json()
                 ebooks = data.get("ebooks", [])
-                # This might return 0 or more results depending on data
-                # Check that all returned ebooks match both criteria
+                # This should return Eric Ries books in Business category
                 valid_results = True
                 for ebook in ebooks:
-                    title_match = "Rich" in ebook.get("title", "").lower() or "rich" in ebook.get("title", "")
-                    author_match = "Rich" in ebook.get("author", "").lower() or "rich" in ebook.get("author", "")
-                    category_match = ebook.get("category") == "Finance"
+                    title_match = "Eric" in ebook.get("title", "")
+                    author_match = "Eric" in ebook.get("author", "")
+                    category_match = ebook.get("category") == "Business"
                     
                     if not ((title_match or author_match) and category_match):
                         valid_results = False
