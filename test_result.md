@@ -303,7 +303,6 @@ metadata:
 
 test_plan:
   current_focus:
-    - "eBook API endpoints (GET /api/ebooks with search and category filters)"
     - "eBook catalog with search and category filters"
     - "EbookCard component with Buy Now WhatsApp integration"
     - "API service layer for backend communication"
