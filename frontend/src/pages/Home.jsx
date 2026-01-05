@@ -208,16 +208,18 @@ const Home = () => {
           </div>
 
           <div className="ebooks-grid">
-            {filteredEbooks.map(ebook => (
-              <EbookCard key={ebook.id} ebook={ebook} />
-            ))}
+            {loading ? (
+              <div className="loading-message">Loading eBooks...</div>
+            ) : filteredEbooks.length > 0 ? (
+              filteredEbooks.map(ebook => (
+                <EbookCard key={ebook.id} ebook={ebook} />
+              ))
+            ) : (
+              <div className="no-results">
+                <p>No eBooks found matching your criteria.</p>
+              </div>
+            )}
           </div>
-
-          {filteredEbooks.length === 0 && (
-            <div className="no-results">
-              <p>No eBooks found matching your criteria.</p>
-            </div>
-          )}
         </div>
       </section>
 
