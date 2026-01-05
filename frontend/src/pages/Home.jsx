@@ -229,9 +229,15 @@ const Home = () => {
             <p className="section-subtitle">Join hundreds of satisfied customers</p>
           </div>
           <div className="testimonials-grid">
-            {mockTestimonials.map(testimonial => (
-              <TestimonialCard key={testimonial.id} testimonial={testimonial} />
-            ))}
+            {loading ? (
+              <div className="loading-message">Loading testimonials...</div>
+            ) : testimonials.length > 0 ? (
+              testimonials.map(testimonial => (
+                <TestimonialCard key={testimonial.id} testimonial={testimonial} />
+              ))
+            ) : (
+              <div className="no-results">No testimonials available.</div>
+            )}
           </div>
         </div>
       </section>
