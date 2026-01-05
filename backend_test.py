@@ -99,20 +99,20 @@ class ReadITAPITester:
     def test_search_ebooks_by_author(self):
         """Test GET /api/ebooks with author search"""
         try:
-            # Search for "Robert" (should match "Robert Kiyosaki")
-            response = self.session.get(f"{self.base_url}/ebooks?search=Robert")
+            # Search for "Eric" (should match "Eric Ries")
+            response = self.session.get(f"{self.base_url}/ebooks?search=Eric")
             if response.status_code == 200:
                 data = response.json()
                 ebooks = data.get("ebooks", [])
                 if len(ebooks) > 0:
-                    # Check if any ebook author contains "Robert"
-                    found_match = any("Robert" in ebook.get("author", "").lower() or "robert" in ebook.get("author", "") for ebook in ebooks)
+                    # Check if any ebook author contains "Eric"
+                    found_match = any("Eric" in ebook.get("author", "") for ebook in ebooks)
                     if found_match:
-                        self.log_test("Search ebooks by author", True, f"Found {len(ebooks)} ebooks by authors matching 'Robert'")
+                        self.log_test("Search ebooks by author", True, f"Found {len(ebooks)} ebooks by authors matching 'Eric'")
                     else:
-                        self.log_test("Search ebooks by author", False, f"No ebooks by authors with 'Robert' found")
+                        self.log_test("Search ebooks by author", False, f"No ebooks by authors with 'Eric' found")
                 else:
-                    self.log_test("Search ebooks by author", False, "No ebooks returned for author search 'Robert'")
+                    self.log_test("Search ebooks by author", False, "No ebooks returned for author search 'Eric'")
             else:
                 self.log_test("Search ebooks by author", False, f"Status: {response.status_code}")
         except Exception as e:
