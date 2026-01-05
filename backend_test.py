@@ -77,14 +77,14 @@ class ReadITAPITester:
     def test_search_ebooks_by_title(self):
         """Test GET /api/ebooks with title search"""
         try:
-            # Search for "Rich" (should match "Rich Dad Poor Dad")
+            # Search for "Rich" (should match "Think and Grow Rich")
             response = self.session.get(f"{self.base_url}/ebooks?search=Rich")
             if response.status_code == 200:
                 data = response.json()
                 ebooks = data.get("ebooks", [])
                 if len(ebooks) > 0:
                     # Check if any ebook title contains "Rich"
-                    found_match = any("Rich" in ebook.get("title", "").lower() or "rich" in ebook.get("title", "") for ebook in ebooks)
+                    found_match = any("Rich" in ebook.get("title", "") for ebook in ebooks)
                     if found_match:
                         self.log_test("Search ebooks by title", True, f"Found {len(ebooks)} ebooks matching 'Rich'")
                     else:
