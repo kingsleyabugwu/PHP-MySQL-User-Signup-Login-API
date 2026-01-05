@@ -1,19 +1,70 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ArrowRight, BookOpen, Zap, Shield, Search } from 'lucide-react';
 import EbookCard from '../components/EbookCard';
 import TestimonialCard from '../components/TestimonialCard';
-import { mockEbooks, mockTestimonials, categories } from '../mock';
+import { getEbooks, getTestimonials, getCategories } from '../services/api';
 
 const Home = () => {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
+  const [ebooks, setEbooks] = useState([]);
+  const [testimonials, setTestimonials] = useState([]);
+  const [categories, setCategories] = useState(['All']);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  const filteredEbooks = mockEbooks.filter(ebook => {
-    const matchesCategory = selectedCategory === 'All' || ebook.category === selectedCategory;
-    const matchesSearch = ebook.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         ebook.author.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCategory && matchesSearch;
-  });
+  // Fetch initial data
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        setLoading(true);
+        const [ebooksData, testimonialsData, categoriesData] = await Promise.all([
+          getEbooks(),
+          getTestimonials(),
+          getCategories()
+        ]);
+        
+        setEbooks(ebooksData.ebooks || []);
+        setTestimonials(testimonialsData.testimonials || []);
+        setCategories(categoriesData.categories || ['All']);
+        setError(null);
+      } catch (err) {
+        console.error('Error fetching data:', err);
+        setError('Failed to load data. Please try again later.');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  // Fetch ebooks when filters change
+  useEffect(() => {
+    const fetchFilteredEbooks = async () => {
+      try {
+        const params = {};
+        if (selectedCategory !== 'All') {
+          params.category = selectedCategory;
+        }
+        if (searchQuery) {
+          params.search = searchQuery;
+        }
+        
+        const ebooksData = await getEbooks(params);
+        setEbooks(ebooksData.ebooks || []);
+      } catch (err) {
+        console.error('Error fetching filtered ebooks:', err);
+      }
+    };
+
+    // Only fetch if not initial load
+    if (!loading) {
+      fetchFilteredEbooks();
+    }
+  }, [selectedCategory, searchQuery, loading]);
+
+  const filteredEbooks = ebooks;
 
   return (
     <div className="landing-page">
