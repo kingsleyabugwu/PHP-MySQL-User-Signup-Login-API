@@ -306,6 +306,7 @@ test_plan:
     - "eBook catalog with search and category filters"
     - "EbookCard component with Buy Now WhatsApp integration"
     - "API service layer for backend communication"
+    - "Landing page with hero section, stats, and background image"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
